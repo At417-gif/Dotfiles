@@ -1,4 +1,5 @@
-/home/at/Downloads/screenshot.png
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/2f7e38c8-374f-4726-b61a-3e91c3ebae56" />
+
 # 🐧 Arch Linux SwayFX Dotfiles
 
 My personal Arch Linux setup featuring a highly customized, floating Wayland environment. This setup emphasizes sharp edges (zero border radius), dynamic wallpapers via Pywal, and a playful yet minimalist typography using Comic Mono.
