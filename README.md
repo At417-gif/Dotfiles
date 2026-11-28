@@ -38,7 +38,6 @@ My personal Arch Linux setup featuring a highly customized, floating Wayland env
 | `Super + B` | Open Firefox |
 | `Super + E` | Open Dolphin |
 | `Alt + Q` | Close focused window |
-| `Super + Space` | Toggle floating |
 | `Super + F` | Toggle fullscreen |
 | `Super + 1-9` | Switch workspaces |
 | `Super + Shift + 1-9` | Move window to workspace |
