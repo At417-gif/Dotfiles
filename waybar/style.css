@@ -1,0 +1,80 @@
+@import url("/home/at/.cache/wal/colors-waybar.css");
+
+* {
+    font-family: "Comic Mono";
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+}
+
+window#waybar {
+    background-color: transparent;
+    background-image: none;
+    color: @foreground;
+    border: none;
+    box-shadow: none;
+}
+
+/* The floating block */
+#sidebar {
+    background-color: alpha(@background, 0.85);
+    border-left: 3px solid @color4;
+    box-shadow: 2px 0px 10px rgba(0, 0, 0, 0.4);
+
+    /* 1. Change padding to 0 top/bottom so items can touch the edges */
+    padding: 0;
+    margin: 0;
+
+    /* 2. Increase this to make the sidebar even longer if you want */
+    min-height: 500px;
+}
+
+/* 3. CLOCK: Hugs the top */
+#clock {
+    margin-top: 20px; /* Just a little breathing room from the top edge */
+    margin-bottom: 0;
+    padding: 0;
+    font-size: 16px;
+    font-weight: bold;
+    color: @foreground;
+    text-shadow: 0 0 5px alpha(@color4, 0.5);
+}
+
+/* 4. BATTERY: The giant spacer */
+#battery {
+    /* This pushes the battery down and forces the power button to the bottom */
+    margin-top: 180px;
+    margin-bottom: 180px;
+    padding: 0;
+    font-size: 14px;
+    font-weight: bold;
+    color: @color2;
+}
+
+#battery.warning  { color: @color3; }
+#battery.critical { color: @color1; animation: blink 1s steps(2, start) infinite; }
+
+/* 5. POWER BUTTON: Hugs the bottom */
+#custom-power {
+    margin-top: 0;
+    margin-bottom: 20px; /* Breathing room from the bottom edge */
+    padding: 10px 0;
+    padding-left: 15px;
+    font-size: 20px;
+    color: @color1;
+    transition: all 0.2s ease;
+}
+
+#custom-power:hover {
+    background-color: alpha(@color1, 0.2);
+    color: @foreground;
+}
+
+@keyframes blink {
+    from { color: @color1; }
+    to { color: @foreground; }
+}

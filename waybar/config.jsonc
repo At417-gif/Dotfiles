@@ -1,0 +1,33 @@
+{
+    "layer": "top",
+    "position": "left",
+    "width": 44,
+    "modules-left": [],
+    "modules-center": ["group/sidebar"],
+    "modules-right": [],
+
+    "group/sidebar": {
+        "orientation": "vertical",
+        "modules": ["clock", "battery", "custom/power"]
+    },
+
+    "clock": {
+        "format": "{:%I\n%M\n%p}",
+        "tooltip-format": "{:%A, %B %d, %Y}"
+    },
+
+    "battery": {
+        "format": "{capacity}%",  // Added the % sign here
+        "tooltip-format": "{capacity}% — {time} remaining",
+        "states": { "warning": 30, "critical": 15 }
+    },
+
+    "custom/power": {
+        "format": "⏻",
+        "tooltip": true,
+        "tooltip-format": "Power Menu",
+        "on-click": "sh -c 'wlogout' & disown",
+        "align": -0.5,
+        "on-click-right": "shutdown now"
+    }
+}

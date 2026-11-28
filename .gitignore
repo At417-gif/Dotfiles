@@ -1,0 +1,12 @@
+# Ignore Pywal cache (colors are generated automatically)
+.config/wal/cache/
+.cache/
+
+# Ignore secrets and SSH keys
+.ssh/
+*.key
+*.pem
+*password*
+
+# Ignore system files
+.DS_Store

@@ -1,0 +1,33 @@
+# Include Pywal colors
+include=~/.cache/wal/colors-mako
+
+# Typography (Matches your Waybar)
+font=Comic Mono 11
+
+# Dimensions & Padding
+width=350
+height=150
+padding=15
+margin=10
+
+# Borders & Corners (Sharp 0 radius, just like your Waybar)
+border-size=2
+border-radius=0
+
+# Positioning
+anchor=top-right
+layer=overlay
+
+# Behavior
+group-by=app-name
+max-visible=5
+default-timeout=5000
+ignore-timeout=0
+format=<b>%s</b>\n%b
+markup=1
+actions=1
+
+# Critical notifications stay until dismissed and turn red
+[urgency=critical]
+border-color=#ff5555
+default-timeout=0

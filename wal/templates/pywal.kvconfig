@@ -1,0 +1,14 @@
+[General]
+bg={background}
+fg={foreground}
+window_color={background}
+base_color={color0}
+alt_base_color={color8}
+text_color={foreground}
+window_text_color={foreground}
+button_color={color4}
+button_text_color={background}
+highlight_color={color4}
+highlighted_text_color={background}
+tooltip_base_color={background}
+tooltip_text_color={foreground}

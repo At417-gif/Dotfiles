@@ -1,0 +1,185 @@
+# ====================================================================
+# Sway Configuration File
+# Optimized for maintenance, performance, and usability
+# File Location: ~/.config/sway/config
+# ====================================================================
+
+# --------------------------------------------------------------------
+# 1. VARIABLES & MODIFIERS
+# --------------------------------------------------------------------
+# Mod4 = Super / Windows key
+set $mod Mod4
+
+# Core Applications
+set $term foot
+set $menu fuzzel
+set $browser firefox
+set $filemanager dolphin
+
+# Direction Keys (Vim-style navigation + Arrow keys support)
+set $left Left
+set $down Down
+set $up Up
+set $right Right
+
+# --------------------------------------------------------------------
+# 2. AUTOSTART & ENVIRONMENT SETUP
+# --------------------------------------------------------------------
+# Update systemd environment for Wayland apps
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway GTK_THEME GTK_ICON_THEME
+
+# Set GTK theme manually via gsettings if needed
+exec mako
+exec autotiling
+# Daemons & Background Services
+#exec noctalia
+# Generate colors from the wallpaper on startup
+exec wal -n -i "/home/at/Downloads/hollow.jpg"
+exec_always autotiling
+output * bg "/home/at/Downloads/hollow.jpg" fill
+exec_always killall waybar; \
+waybar & \
+waybar -c ~/.config/waybar/top-config.jsonc -s ~/.config/waybar/top-style.css &
+# --------------------------------------------------------------------
+# 3. APPEARANCE & BORDERS
+# --------------------------------------------------------------------
+# Set desktop wallpaper / background color
+#output * bg #1a1b26 solid
+blur enable
+blur_passes 2
+blur_radius 5
+
+
+# Window Gaps (Inner: between windows | Outer: screen edges)
+gaps inner 15
+gaps outer 20
+# Make all windows floating by default
+#for_window [app_id=".*"] floating enable
+#for_window [class=".*"] floating enable
+#for_window [title=".*"] floating enable
+# Window Borders (0 = hidden border)
+default_border pixel 0
+default_floating_border pixel 0
+
+
+
+
+# --------------------------------------------------------------------
+# 4. INPUT DEVICES (Keyboard & Touchpad)
+# --------------------------------------------------------------------
+# Keyboard Configuration (US + Arabic, Alt+Shift toggle)
+input "type:keyboard" {
+    xkb_layout "us,ara"
+    xkb_options "grp:alt_shift_toggle"
+    repeat_rate 35
+    repeat_delay 250
+}
+
+# Touchpad Configuration
+input "type:touchpad" {
+    tap enabled
+    natural_scroll enabled
+ #   dnd enabled
+    drag enabled
+    drag_lock enabled
+    middle_emulation enabled
+}
+
+# --------------------------------------------------------------------
+# 5. KEYBINDINGS
+# --------------------------------------------------------------------
+
+# --- Application Launchers ---
+bindsym $mod+q exec $term
+bindsym $mod+b exec $browser
+bindsym $mod+e exec $filemanager
+bindsym $mod+d exec $menu
+bindsym $mod+Escape exec swaylock
+bindsym Alt+Tab exec noctalia msg window-switcher
+bindsym $mod+c exec foot --app-id=rain_term -e /home/at/rain
+bindsym $mod+x exec foot -e /home/at/cells
+bindsym $mod+z exec env GDK_BACKEND=x11 QT_QPA_PLATFORM=xcb /home/at/Downloads/FireAlpaca-2.16.4-x86_64.AppImage
+
+# --- Window Controls ---
+bindsym Alt+q kill
+
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+n layout toggle split
+
+# Reload Configuration / Exit Session
+bindsym $mod+r reload
+bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit Sway?' -b 'Yes, exit sway' 'swaymsg exit'
+
+# --- Focus Navigation ---
+bindsym $mod+$left focus left
+bindsym $mod+$down focus down
+bindsym $mod+$up focus up
+bindsym $mod+$right focus right
+
+# --- Move Windows ---
+bindsym $mod+Shift+$left move left
+bindsym $mod+Shift+$down move down
+bindsym $mod+Shift+$up move up
+bindsym $mod+Shift+$right move right
+# Use mouse + $mod to drag floating windows around
+floating_modifier $mod normal
+# --- Media Controls (Volume & Brightness) ---
+
+bindsym XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+
+bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+
+bindsym XF86MonBrightnessUp exec brightnessctl set +5%
+bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
+
+# --- Screenshot Tool (Grim & Slurp) ---
+# Fullscreen -> Clipboard
+bindsym Shift+Print exec grim - | wl-copy
+
+# Selection Region -> Clipboard & File + Notification
+bindsym $mod+Shift+s exec bash -c 'f=$(mktemp -t screenshot-XXXXXX.png) && grim -g "$(slurp)" "$f" && wl-copy < "$f" && rm -f "$f" && notify-send "Screenshot copied"'
+
+# --------------------------------------------------------------------
+# 6. WORKSPACES (1 - 9)
+# --------------------------------------------------------------------
+# Switch to workspace
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+
+# Move focused container to workspace
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+
+# Move to previous workspace
+bindsym Ctrl+Left workspace prev
+
+# --------------------------------------------------------------------
+# 7. EXTERNAL CONFIG INCLUDES
+# --------------------------------------------------------------------
+# Modular inclusion for extra configs if needed
+include ~/.config/sway/config.d/*
+# include /home/at/.config/mango/noctalia.conf
+# الطريقة الصحيحة لتعيين الشفافية في SwayFX
+for_window [app_id=".*"] opacity 0.85
+for_window [class=".*"] opacity 0.85
+for_window [app_id="firefox"] opacity 1.0
+exec gsettings set org.gnome.desktop.interface icon-theme 'Tela-dark-blue'
+# Fix D-Bus activation environment
+exec "dbus-update-activation-environment --systemd --all"
+exec "dbus-update-activation-environment --systemd XDG_CURRENT_DESKTOP=sway"
