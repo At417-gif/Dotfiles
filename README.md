@@ -5,7 +5,7 @@
 My personal Arch Linux setup featuring a highly customized, floating Wayland environment. This setup emphasizes sharp edges (zero border radius), dynamic wallpapers via Pywal, and a playful yet minimalist typography using Comic Mono.
 
 ![Desktop Setup](https://raw.githubusercontent.com/At417-gif/Dotfiles/main/screenshot.png)
-*(Make sure to upload your screenshot to the repo as `screenshot.png` for this to work!)*
+
 
 ## 🖥️ System Specs
 
