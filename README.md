@@ -12,7 +12,7 @@ My personal Arch Linux setup featuring a highly customized, floating Wayland env
 - **OS**: Arch Linux (x86_64)
 - **Compositor**: SwayFX (Wayland) with `autotiling`
 - **Terminal**: Foot
-- **Status Bar**: Waybar (Dual Setup: Short left sidebar + Top status bar)
+- **Status Bar**: Waybar (Short left sidebar)
 - **Launcher**: Fuzzel
 - **Notifications**: Mako
 - **Color Theming**: Pywal (pywal16)
